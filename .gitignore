@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+
+# Data & generated index artifacts
+data/index/
+data/cache/
+data/arxiv_papers.jsonl
+!data/seed_papers.jsonl
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+
+# Reports and notes kept outside the repo
+*.pdf
+data/beir/

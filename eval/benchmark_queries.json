@@ -1,0 +1,199 @@
+[
+  {
+    "id": "q01",
+    "query": "transformer self attention architecture without recurrence",
+    "category": "lexical+semantic",
+    "qrels": {
+      "arxiv:1706.03762": 3,
+      "arxiv:1810.04805": 2,
+      "arxiv:2205.14135": 2,
+      "arxiv:2010.11929": 1
+    }
+  },
+  {
+    "id": "q02",
+    "query": "reduce LLM hallucinations with external memory retrieval citations",
+    "category": "semantic",
+    "qrels": {
+      "arxiv:2005.11401": 3,
+      "arxiv:2310.11511": 3,
+      "arxiv:2312.10997": 2,
+      "arxiv:2112.04426": 2,
+      "arxiv:2210.03629": 1
+    }
+  },
+  {
+    "id": "q03",
+    "query": "approximate nearest neighbor graph vector search",
+    "category": "lexical",
+    "qrels": {
+      "arxiv:1603.09320": 3,
+      "arxiv:1702.08734": 2,
+      "arxiv:1908.10084": 1
+    }
+  },
+  {
+    "id": "q04",
+    "query": "combine lexical and dense ranking lists hybrid fusion",
+    "category": "semantic",
+    "qrels": {
+      "doc:reciprocal-rank-fusion": 3,
+      "arxiv:2312.10997": 2,
+      "doc:bm25-probabilistic-relevance": 1,
+      "arxiv:2104.08663": 1
+    }
+  },
+  {
+    "id": "q05",
+    "query": "fine tune large language model on limited GPU memory",
+    "category": "semantic",
+    "qrels": {
+      "arxiv:2305.14314": 3,
+      "arxiv:2106.09685": 3
+    }
+  },
+  {
+    "id": "q06",
+    "query": "align chatbot with human preferences without reinforcement learning loop",
+    "category": "paraphrase",
+    "qrels": {
+      "arxiv:2305.18290": 3,
+      "arxiv:2203.02155": 2
+    }
+  },
+  {
+    "id": "q07",
+    "query": "memory efficient KV cache serving throughput",
+    "category": "lexical+semantic",
+    "qrels": {
+      "arxiv:2309.06180": 3,
+      "arxiv:2205.14135": 1,
+      "arxiv:2310.06825": 1
+    }
+  },
+  {
+    "id": "q08",
+    "query": "exact phrase \"inverted index\" compression segments",
+    "category": "phrase",
+    "qrels": {
+      "doc:lucene-segments-inverted-index": 3,
+      "doc:bm25-probabilistic-relevance": 1,
+      "doc:pagerank-anatomy-google": 1
+    }
+  },
+  {
+    "id": "q09",
+    "query": "distributed consensus leader election replicated log",
+    "category": "lexical+semantic",
+    "qrels": {
+      "doc:raft-consensus": 3,
+      "doc:kubernetes-scheduling": 1,
+      "doc:spanner-google": 1
+    }
+  },
+  {
+    "id": "q10",
+    "query": "write ahead log compaction SSTable Bloom filter",
+    "category": "lexical",
+    "qrels": {
+      "doc:lsm-tree-rocksdb": 3,
+      "doc:bloom-filters-probabilistic": 2,
+      "doc:bigtable-google": 1
+    }
+  },
+  {
+    "id": "q11",
+    "query": "fast prefix autocomplete search as you type data structure",
+    "category": "lexical+semantic",
+    "qrels": {
+      "doc:trie-prefix-autocomplete": 3,
+      "doc:lucene-segments-inverted-index": 2
+    }
+  },
+  {
+    "id": "q12",
+    "query": "spelling typo correction edit distance trigrams",
+    "category": "lexical+semantic",
+    "qrels": {
+      "doc:trigram-fuzzy-search": 3,
+      "doc:tokenization-stemming-ir": 1
+    }
+  },
+  {
+    "id": "q13",
+    "query": "evaluate search ranking quality NDCG MRR recall",
+    "category": "lexical",
+    "qrels": {
+      "doc:information-retrieval-metrics": 3,
+      "arxiv:2104.08663": 3,
+      "arxiv:1910.14468": 2
+    }
+  },
+  {
+    "id": "q14",
+    "query": "skip documents in BM25 top-k posting list traversal",
+    "category": "lexical+semantic",
+    "qrels": {
+      "doc:query-optimization-wand": 3,
+      "doc:bm25-probabilistic-relevance": 2,
+      "doc:lucene-segments-inverted-index": 1
+    }
+  },
+  {
+    "id": "q15",
+    "query": "consistent hashing virtual nodes quorum replication",
+    "category": "lexical",
+    "qrels": {
+      "doc:dynamo-kv-store": 3,
+      "doc:consistent-hashing-ring": 3,
+      "doc:cap-theorem-pacelc": 1
+    }
+  },
+  {
+    "id": "q16",
+    "query": "zero shot retrieval using hypothetical generated passage",
+    "category": "paraphrase",
+    "qrels": {
+      "arxiv:2212.10496": 3,
+      "arxiv:2004.04906": 1,
+      "arxiv:2312.10997": 1
+    }
+  },
+  {
+    "id": "q17",
+    "query": "multimodal image and text contrastive embedding search",
+    "category": "semantic",
+    "qrels": {
+      "arxiv:2103.00020": 3,
+      "arxiv:2010.11929": 1
+    }
+  },
+  {
+    "id": "q18",
+    "query": "reducing p99 tail latency in distributed search fan out",
+    "category": "lexical+semantic",
+    "qrels": {
+      "doc:tail-latency-dean-barroso": 3,
+      "doc:spanner-google": 1
+    }
+  },
+  {
+    "id": "q19",
+    "query": "late interaction token level neural passage search",
+    "category": "semantic",
+    "qrels": {
+      "arxiv:2004.12832": 3,
+      "arxiv:1910.14468": 2,
+      "arxiv:2106.14807": 1
+    }
+  },
+  {
+    "id": "q20",
+    "query": "c++ cache locality SIMD inverted index performance",
+    "category": "technical-tokens",
+    "qrels": {
+      "doc:cpp-cache-locality": 3,
+      "doc:rust-ownership-borrowing": 1
+    }
+  }
+]

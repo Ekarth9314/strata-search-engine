@@ -1,0 +1,1871 @@
+{
+  "generated_at": "2026-12-21T14:40:37.251669+00:00",
+  "dataset": "seed_papers",
+  "corpus_docs": 73,
+  "vocab_size": 1843,
+  "total_postings": 4341,
+  "vector_backend": "st:BAAI/bge-small-en-v1.5",
+  "vector_dim": 384,
+  "num_queries": 20,
+  "runs_per_query": 5,
+  "build_time_s": 1.014,
+  "compression": {
+    "total_integers": 8966,
+    "raw_int32_bytes": 35864,
+    "vbyte_delta_bytes": 8966,
+    "compression_ratio": 4.0,
+    "space_saved_pct": 75.0
+  },
+  "binary_segment": {
+    "enabled": true,
+    "mmapped": false,
+    "block_size": 64,
+    "terms": 1843,
+    "total_blocks": 1844,
+    "total_postings": 3688,
+    "segment_bytes": 18456,
+    "doc_id_compression_ratio": 4.0,
+    "space_saved_pct": 37.5
+  },
+  "quantization": {
+    "enabled": true,
+    "dtype": "uint8",
+    "vectors": 73,
+    "dim": 384,
+    "fp32_bytes": 112128,
+    "sq8_bytes": 31104,
+    "compression_ratio": 3.6,
+    "ram_saved_pct": 72.3,
+    "mean_abs_error": 0.000138,
+    "reconstruction_cosine": 0.99999
+  },
+  "wand_summary": {
+    "avg_block_prune_pct": 0.0,
+    "blocks_decoded": 126,
+    "blocks_total": 126
+  },
+  "bloom": {
+    "num_bits": 239626,
+    "num_hashes": 7,
+    "size_bytes": 29954,
+    "items_added": 3688,
+    "estimated_fpr": 0.0,
+    "checks": 4020,
+    "negative_skips": 90
+  },
+  "hnsw_layers": 2,
+  "hnsw_pareto": [
+    {
+      "ef_search": 16,
+      "recall_vs_exact@10": 1.0,
+      "p50_ms": 12.27,
+      "p95_ms": 13.83,
+      "qps": 80.2
+    },
+    {
+      "ef_search": 32,
+      "recall_vs_exact@10": 1.0,
+      "p50_ms": 12.56,
+      "p95_ms": 13.55,
+      "qps": 79.8
+    },
+    {
+      "ef_search": 64,
+      "recall_vs_exact@10": 1.0,
+      "p50_ms": 12.84,
+      "p95_ms": 14.12,
+      "qps": 77.6
+    },
+    {
+      "ef_search": 128,
+      "recall_vs_exact@10": 1.0,
+      "p50_ms": 12.47,
+      "p95_ms": 20.12,
+      "qps": 74.8
+    }
+  ],
+  "results": [
+    {
+      "label": "BM25F (Exhaustive)",
+      "mode": "bm25",
+      "ann_mode": "exact",
+      "quant": "fp32",
+      "wand": false,
+      "mmr": false,
+      "ndcg@10": 0.9459,
+      "mrr@10": 1.0,
+      "recall@10": 0.8958,
+      "precision@5": 0.44,
+      "p50_ms": 3.79,
+      "p95_ms": 5.26,
+      "p99_ms": 5.52,
+      "qps": 259.5
+    },
+    {
+      "label": "BM25F (Block-Max WAND \u00b7 VByte)",
+      "mode": "bm25",
+      "ann_mode": "exact",
+      "quant": "fp32",
+      "wand": true,
+      "mmr": false,
+      "ndcg@10": 0.9459,
+      "mrr@10": 1.0,
+      "recall@10": 0.8958,
+      "precision@5": 0.44,
+      "p50_ms": 3.89,
+      "p95_ms": 4.64,
+      "p99_ms": 5.27,
+      "qps": 260.5
+    },
+    {
+      "label": "Vector (FP32 Exact)",
+      "mode": "vector",
+      "ann_mode": "exact",
+      "quant": "fp32",
+      "wand": false,
+      "mmr": false,
+      "ndcg@10": 0.8619,
+      "mrr@10": 0.9,
+      "recall@10": 0.815,
+      "precision@5": 0.38,
+      "p50_ms": 17.12,
+      "p95_ms": 24.81,
+      "p99_ms": 28.84,
+      "qps": 53.1
+    },
+    {
+      "label": "Vector (SQ8 INT8 Asymmetric)",
+      "mode": "vector",
+      "ann_mode": "exact",
+      "quant": "sq8",
+      "wand": false,
+      "mmr": false,
+      "ndcg@10": 0.8619,
+      "mrr@10": 0.9,
+      "recall@10": 0.815,
+      "precision@5": 0.38,
+      "p50_ms": 17.63,
+      "p95_ms": 31.24,
+      "p99_ms": 44.02,
+      "qps": 50.7
+    },
+    {
+      "label": "Vector (IVF ANN)",
+      "mode": "vector",
+      "ann_mode": "ivf",
+      "quant": "fp32",
+      "wand": false,
+      "mmr": false,
+      "ndcg@10": 0.8619,
+      "mrr@10": 0.9,
+      "recall@10": 0.815,
+      "precision@5": 0.38,
+      "p50_ms": 17.4,
+      "p95_ms": 31.19,
+      "p99_ms": 32.68,
+      "qps": 49.2
+    },
+    {
+      "label": "Vector (HNSW ANN)",
+      "mode": "vector",
+      "ann_mode": "hnsw",
+      "quant": "fp32",
+      "wand": false,
+      "mmr": false,
+      "ndcg@10": 0.8619,
+      "mrr@10": 0.9,
+      "recall@10": 0.815,
+      "precision@5": 0.38,
+      "p50_ms": 16.57,
+      "p95_ms": 19.29,
+      "p99_ms": 21.12,
+      "qps": 59.5
+    },
+    {
+      "label": "Hybrid (BMW + Vector RRF)",
+      "mode": "hybrid",
+      "ann_mode": "hnsw",
+      "quant": "fp32",
+      "wand": true,
+      "mmr": false,
+      "ndcg@10": 0.9311,
+      "mrr@10": 0.95,
+      "recall@10": 0.8983,
+      "precision@5": 0.46,
+      "p50_ms": 16.75,
+      "p95_ms": 20.25,
+      "p99_ms": 21.51,
+      "qps": 58.2
+    },
+    {
+      "label": "Adaptive Hybrid (Router + HNSW + BMW)",
+      "mode": "adaptive",
+      "ann_mode": "hnsw",
+      "quant": "fp32",
+      "wand": true,
+      "mmr": false,
+      "ndcg@10": 0.9084,
+      "mrr@10": 0.925,
+      "recall@10": 0.8983,
+      "precision@5": 0.44,
+      "p50_ms": 16.86,
+      "p95_ms": 21.04,
+      "p99_ms": 25.04,
+      "qps": 57.7
+    },
+    {
+      "label": "Adaptive Hybrid + MMR",
+      "mode": "adaptive",
+      "ann_mode": "hnsw",
+      "quant": "fp32",
+      "wand": true,
+      "mmr": true,
+      "ndcg@10": 0.914,
+      "mrr@10": 0.925,
+      "recall@10": 0.8983,
+      "precision@5": 0.44,
+      "p50_ms": 20.24,
+      "p95_ms": 22.07,
+      "p99_ms": 27.15,
+      "qps": 48.6
+    },
+    {
+      "label": "Hybrid + Cross-Encoder Rerank (top 25)",
+      "mode": "rerank",
+      "ann_mode": "exact",
+      "quant": "fp32",
+      "wand": true,
+      "mmr": false,
+      "ndcg@10": 0.9421,
+      "mrr@10": 1.0,
+      "recall@10": 0.9008,
+      "precision@5": 0.43,
+      "p50_ms": 68.97,
+      "p95_ms": 78.27,
+      "p99_ms": 109.2,
+      "qps": 13.4
+    }
+  ],
+  "per_query": {
+    "BM25F (Exhaustive)": [
+      {
+        "id": "q01",
+        "query": "transformer self attention architecture without recurrence",
+        "ndcg@10": 0.9237,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:1706.03762"
+      },
+      {
+        "id": "q02",
+        "query": "reduce LLM hallucinations with external memory retrieval citations",
+        "ndcg@10": 0.8222,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2005.11401"
+      },
+      {
+        "id": "q03",
+        "query": "approximate nearest neighbor graph vector search",
+        "ndcg@10": 0.9404,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:1603.09320"
+      },
+      {
+        "id": "q04",
+        "query": "combine lexical and dense ranking lists hybrid fusion",
+        "ndcg@10": 0.895,
+        "mrr@10": 1.0,
+        "recall@10": 0.75,
+        "top_hit": "doc:reciprocal-rank-fusion"
+      },
+      {
+        "id": "q05",
+        "query": "fine tune large language model on limited GPU memory",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2106.09685"
+      },
+      {
+        "id": "q06",
+        "query": "align chatbot with human preferences without reinforcement learning loop",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2305.18290"
+      },
+      {
+        "id": "q07",
+        "query": "memory efficient KV cache serving throughput",
+        "ndcg@10": 0.9085,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "arxiv:2309.06180"
+      },
+      {
+        "id": "q08",
+        "query": "exact phrase \"inverted index\" compression segments",
+        "ndcg@10": 0.9754,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:lucene-segments-inverted-index"
+      },
+      {
+        "id": "q09",
+        "query": "distributed consensus leader election replicated log",
+        "ndcg@10": 0.9085,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "doc:raft-consensus"
+      },
+      {
+        "id": "q10",
+        "query": "write ahead log compaction SSTable Bloom filter",
+        "ndcg@10": 0.988,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:lsm-tree-rocksdb"
+      },
+      {
+        "id": "q11",
+        "query": "fast prefix autocomplete search as you type data structure",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:trie-prefix-autocomplete"
+      },
+      {
+        "id": "q12",
+        "query": "spelling typo correction edit distance trigrams",
+        "ndcg@10": 0.9173,
+        "mrr@10": 1.0,
+        "recall@10": 0.5,
+        "top_hit": "doc:trigram-fuzzy-search"
+      },
+      {
+        "id": "q13",
+        "query": "evaluate search ranking quality NDCG MRR recall",
+        "ndcg@10": 0.9219,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:information-retrieval-metrics"
+      },
+      {
+        "id": "q14",
+        "query": "skip documents in BM25 top-k posting list traversal",
+        "ndcg@10": 0.95,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:query-optimization-wand"
+      },
+      {
+        "id": "q15",
+        "query": "consistent hashing virtual nodes quorum replication",
+        "ndcg@10": 0.958,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "doc:dynamo-kv-store"
+      },
+      {
+        "id": "q16",
+        "query": "zero shot retrieval using hypothetical generated passage",
+        "ndcg@10": 0.9457,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2212.10496"
+      },
+      {
+        "id": "q17",
+        "query": "multimodal image and text contrastive embedding search",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2103.00020"
+      },
+      {
+        "id": "q18",
+        "query": "reducing p99 tail latency in distributed search fan out",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:tail-latency-dean-barroso"
+      },
+      {
+        "id": "q19",
+        "query": "late interaction token level neural passage search",
+        "ndcg@10": 0.9049,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "arxiv:2004.12832"
+      },
+      {
+        "id": "q20",
+        "query": "c++ cache locality SIMD inverted index performance",
+        "ndcg@10": 0.9587,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:cpp-cache-locality"
+      }
+    ],
+    "BM25F (Block-Max WAND \u00b7 VByte)": [
+      {
+        "id": "q01",
+        "query": "transformer self attention architecture without recurrence",
+        "ndcg@10": 0.9237,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:1706.03762"
+      },
+      {
+        "id": "q02",
+        "query": "reduce LLM hallucinations with external memory retrieval citations",
+        "ndcg@10": 0.8222,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2005.11401"
+      },
+      {
+        "id": "q03",
+        "query": "approximate nearest neighbor graph vector search",
+        "ndcg@10": 0.9404,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:1603.09320"
+      },
+      {
+        "id": "q04",
+        "query": "combine lexical and dense ranking lists hybrid fusion",
+        "ndcg@10": 0.895,
+        "mrr@10": 1.0,
+        "recall@10": 0.75,
+        "top_hit": "doc:reciprocal-rank-fusion"
+      },
+      {
+        "id": "q05",
+        "query": "fine tune large language model on limited GPU memory",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2106.09685"
+      },
+      {
+        "id": "q06",
+        "query": "align chatbot with human preferences without reinforcement learning loop",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2305.18290"
+      },
+      {
+        "id": "q07",
+        "query": "memory efficient KV cache serving throughput",
+        "ndcg@10": 0.9085,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "arxiv:2309.06180"
+      },
+      {
+        "id": "q08",
+        "query": "exact phrase \"inverted index\" compression segments",
+        "ndcg@10": 0.9754,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:lucene-segments-inverted-index"
+      },
+      {
+        "id": "q09",
+        "query": "distributed consensus leader election replicated log",
+        "ndcg@10": 0.9085,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "doc:raft-consensus"
+      },
+      {
+        "id": "q10",
+        "query": "write ahead log compaction SSTable Bloom filter",
+        "ndcg@10": 0.988,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:lsm-tree-rocksdb"
+      },
+      {
+        "id": "q11",
+        "query": "fast prefix autocomplete search as you type data structure",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:trie-prefix-autocomplete"
+      },
+      {
+        "id": "q12",
+        "query": "spelling typo correction edit distance trigrams",
+        "ndcg@10": 0.9173,
+        "mrr@10": 1.0,
+        "recall@10": 0.5,
+        "top_hit": "doc:trigram-fuzzy-search"
+      },
+      {
+        "id": "q13",
+        "query": "evaluate search ranking quality NDCG MRR recall",
+        "ndcg@10": 0.9219,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:information-retrieval-metrics"
+      },
+      {
+        "id": "q14",
+        "query": "skip documents in BM25 top-k posting list traversal",
+        "ndcg@10": 0.95,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:query-optimization-wand"
+      },
+      {
+        "id": "q15",
+        "query": "consistent hashing virtual nodes quorum replication",
+        "ndcg@10": 0.958,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "doc:dynamo-kv-store"
+      },
+      {
+        "id": "q16",
+        "query": "zero shot retrieval using hypothetical generated passage",
+        "ndcg@10": 0.9457,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2212.10496"
+      },
+      {
+        "id": "q17",
+        "query": "multimodal image and text contrastive embedding search",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2103.00020"
+      },
+      {
+        "id": "q18",
+        "query": "reducing p99 tail latency in distributed search fan out",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:tail-latency-dean-barroso"
+      },
+      {
+        "id": "q19",
+        "query": "late interaction token level neural passage search",
+        "ndcg@10": 0.9049,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "arxiv:2004.12832"
+      },
+      {
+        "id": "q20",
+        "query": "c++ cache locality SIMD inverted index performance",
+        "ndcg@10": 0.9587,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:cpp-cache-locality"
+      }
+    ],
+    "Vector (FP32 Exact)": [
+      {
+        "id": "q01",
+        "query": "transformer self attention architecture without recurrence",
+        "ndcg@10": 0.9369,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:1706.03762"
+      },
+      {
+        "id": "q02",
+        "query": "reduce LLM hallucinations with external memory retrieval citations",
+        "ndcg@10": 0.9392,
+        "mrr@10": 1.0,
+        "recall@10": 0.8,
+        "top_hit": "arxiv:2005.11401"
+      },
+      {
+        "id": "q03",
+        "query": "approximate nearest neighbor graph vector search",
+        "ndcg@10": 0.9508,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:1603.09320"
+      },
+      {
+        "id": "q04",
+        "query": "combine lexical and dense ranking lists hybrid fusion",
+        "ndcg@10": 0.5629,
+        "mrr@10": 0.5,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2106.14807"
+      },
+      {
+        "id": "q05",
+        "query": "fine tune large language model on limited GPU memory",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2106.09685"
+      },
+      {
+        "id": "q06",
+        "query": "align chatbot with human preferences without reinforcement learning loop",
+        "ndcg@10": 0.6064,
+        "mrr@10": 0.5,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2306.05685"
+      },
+      {
+        "id": "q07",
+        "query": "memory efficient KV cache serving throughput",
+        "ndcg@10": 0.8997,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "arxiv:2309.06180"
+      },
+      {
+        "id": "q08",
+        "query": "exact phrase \"inverted index\" compression segments",
+        "ndcg@10": 0.0,
+        "mrr@10": 0.0,
+        "recall@10": 0.0,
+        "top_hit": "arxiv:2106.14807"
+      },
+      {
+        "id": "q09",
+        "query": "distributed consensus leader election replicated log",
+        "ndcg@10": 0.8979,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "doc:raft-consensus"
+      },
+      {
+        "id": "q10",
+        "query": "write ahead log compaction SSTable Bloom filter",
+        "ndcg@10": 0.9926,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:lsm-tree-rocksdb"
+      },
+      {
+        "id": "q11",
+        "query": "fast prefix autocomplete search as you type data structure",
+        "ndcg@10": 0.9558,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:trie-prefix-autocomplete"
+      },
+      {
+        "id": "q12",
+        "query": "spelling typo correction edit distance trigrams",
+        "ndcg@10": 0.9173,
+        "mrr@10": 1.0,
+        "recall@10": 0.5,
+        "top_hit": "doc:trigram-fuzzy-search"
+      },
+      {
+        "id": "q13",
+        "query": "evaluate search ranking quality NDCG MRR recall",
+        "ndcg@10": 0.9595,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:information-retrieval-metrics"
+      },
+      {
+        "id": "q14",
+        "query": "skip documents in BM25 top-k posting list traversal",
+        "ndcg@10": 0.9183,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:query-optimization-wand"
+      },
+      {
+        "id": "q15",
+        "query": "consistent hashing virtual nodes quorum replication",
+        "ndcg@10": 0.9942,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:consistent-hashing-ring"
+      },
+      {
+        "id": "q16",
+        "query": "zero shot retrieval using hypothetical generated passage",
+        "ndcg@10": 0.9615,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2212.10496"
+      },
+      {
+        "id": "q17",
+        "query": "multimodal image and text contrastive embedding search",
+        "ndcg@10": 0.9173,
+        "mrr@10": 1.0,
+        "recall@10": 0.5,
+        "top_hit": "arxiv:2103.00020"
+      },
+      {
+        "id": "q18",
+        "query": "reducing p99 tail latency in distributed search fan out",
+        "ndcg@10": 0.9173,
+        "mrr@10": 1.0,
+        "recall@10": 0.5,
+        "top_hit": "doc:tail-latency-dean-barroso"
+      },
+      {
+        "id": "q19",
+        "query": "late interaction token level neural passage search",
+        "ndcg@10": 0.9468,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "arxiv:2004.12832"
+      },
+      {
+        "id": "q20",
+        "query": "c++ cache locality SIMD inverted index performance",
+        "ndcg@10": 0.964,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:cpp-cache-locality"
+      }
+    ],
+    "Vector (SQ8 INT8 Asymmetric)": [
+      {
+        "id": "q01",
+        "query": "transformer self attention architecture without recurrence",
+        "ndcg@10": 0.9369,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:1706.03762"
+      },
+      {
+        "id": "q02",
+        "query": "reduce LLM hallucinations with external memory retrieval citations",
+        "ndcg@10": 0.9392,
+        "mrr@10": 1.0,
+        "recall@10": 0.8,
+        "top_hit": "arxiv:2005.11401"
+      },
+      {
+        "id": "q03",
+        "query": "approximate nearest neighbor graph vector search",
+        "ndcg@10": 0.9508,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:1603.09320"
+      },
+      {
+        "id": "q04",
+        "query": "combine lexical and dense ranking lists hybrid fusion",
+        "ndcg@10": 0.5629,
+        "mrr@10": 0.5,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2106.14807"
+      },
+      {
+        "id": "q05",
+        "query": "fine tune large language model on limited GPU memory",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2106.09685"
+      },
+      {
+        "id": "q06",
+        "query": "align chatbot with human preferences without reinforcement learning loop",
+        "ndcg@10": 0.6064,
+        "mrr@10": 0.5,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2306.05685"
+      },
+      {
+        "id": "q07",
+        "query": "memory efficient KV cache serving throughput",
+        "ndcg@10": 0.8997,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "arxiv:2309.06180"
+      },
+      {
+        "id": "q08",
+        "query": "exact phrase \"inverted index\" compression segments",
+        "ndcg@10": 0.0,
+        "mrr@10": 0.0,
+        "recall@10": 0.0,
+        "top_hit": "arxiv:2106.14807"
+      },
+      {
+        "id": "q09",
+        "query": "distributed consensus leader election replicated log",
+        "ndcg@10": 0.8979,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "doc:raft-consensus"
+      },
+      {
+        "id": "q10",
+        "query": "write ahead log compaction SSTable Bloom filter",
+        "ndcg@10": 0.9926,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:lsm-tree-rocksdb"
+      },
+      {
+        "id": "q11",
+        "query": "fast prefix autocomplete search as you type data structure",
+        "ndcg@10": 0.9558,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:trie-prefix-autocomplete"
+      },
+      {
+        "id": "q12",
+        "query": "spelling typo correction edit distance trigrams",
+        "ndcg@10": 0.9173,
+        "mrr@10": 1.0,
+        "recall@10": 0.5,
+        "top_hit": "doc:trigram-fuzzy-search"
+      },
+      {
+        "id": "q13",
+        "query": "evaluate search ranking quality NDCG MRR recall",
+        "ndcg@10": 0.9595,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:information-retrieval-metrics"
+      },
+      {
+        "id": "q14",
+        "query": "skip documents in BM25 top-k posting list traversal",
+        "ndcg@10": 0.9183,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:query-optimization-wand"
+      },
+      {
+        "id": "q15",
+        "query": "consistent hashing virtual nodes quorum replication",
+        "ndcg@10": 0.9942,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:consistent-hashing-ring"
+      },
+      {
+        "id": "q16",
+        "query": "zero shot retrieval using hypothetical generated passage",
+        "ndcg@10": 0.9615,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2212.10496"
+      },
+      {
+        "id": "q17",
+        "query": "multimodal image and text contrastive embedding search",
+        "ndcg@10": 0.9173,
+        "mrr@10": 1.0,
+        "recall@10": 0.5,
+        "top_hit": "arxiv:2103.00020"
+      },
+      {
+        "id": "q18",
+        "query": "reducing p99 tail latency in distributed search fan out",
+        "ndcg@10": 0.9173,
+        "mrr@10": 1.0,
+        "recall@10": 0.5,
+        "top_hit": "doc:tail-latency-dean-barroso"
+      },
+      {
+        "id": "q19",
+        "query": "late interaction token level neural passage search",
+        "ndcg@10": 0.9468,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "arxiv:2004.12832"
+      },
+      {
+        "id": "q20",
+        "query": "c++ cache locality SIMD inverted index performance",
+        "ndcg@10": 0.964,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:cpp-cache-locality"
+      }
+    ],
+    "Vector (IVF ANN)": [
+      {
+        "id": "q01",
+        "query": "transformer self attention architecture without recurrence",
+        "ndcg@10": 0.9369,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:1706.03762"
+      },
+      {
+        "id": "q02",
+        "query": "reduce LLM hallucinations with external memory retrieval citations",
+        "ndcg@10": 0.9392,
+        "mrr@10": 1.0,
+        "recall@10": 0.8,
+        "top_hit": "arxiv:2005.11401"
+      },
+      {
+        "id": "q03",
+        "query": "approximate nearest neighbor graph vector search",
+        "ndcg@10": 0.9508,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:1603.09320"
+      },
+      {
+        "id": "q04",
+        "query": "combine lexical and dense ranking lists hybrid fusion",
+        "ndcg@10": 0.5629,
+        "mrr@10": 0.5,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2106.14807"
+      },
+      {
+        "id": "q05",
+        "query": "fine tune large language model on limited GPU memory",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2106.09685"
+      },
+      {
+        "id": "q06",
+        "query": "align chatbot with human preferences without reinforcement learning loop",
+        "ndcg@10": 0.6064,
+        "mrr@10": 0.5,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2306.05685"
+      },
+      {
+        "id": "q07",
+        "query": "memory efficient KV cache serving throughput",
+        "ndcg@10": 0.8997,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "arxiv:2309.06180"
+      },
+      {
+        "id": "q08",
+        "query": "exact phrase \"inverted index\" compression segments",
+        "ndcg@10": 0.0,
+        "mrr@10": 0.0,
+        "recall@10": 0.0,
+        "top_hit": "arxiv:2106.14807"
+      },
+      {
+        "id": "q09",
+        "query": "distributed consensus leader election replicated log",
+        "ndcg@10": 0.8979,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "doc:raft-consensus"
+      },
+      {
+        "id": "q10",
+        "query": "write ahead log compaction SSTable Bloom filter",
+        "ndcg@10": 0.9926,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:lsm-tree-rocksdb"
+      },
+      {
+        "id": "q11",
+        "query": "fast prefix autocomplete search as you type data structure",
+        "ndcg@10": 0.9558,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:trie-prefix-autocomplete"
+      },
+      {
+        "id": "q12",
+        "query": "spelling typo correction edit distance trigrams",
+        "ndcg@10": 0.9173,
+        "mrr@10": 1.0,
+        "recall@10": 0.5,
+        "top_hit": "doc:trigram-fuzzy-search"
+      },
+      {
+        "id": "q13",
+        "query": "evaluate search ranking quality NDCG MRR recall",
+        "ndcg@10": 0.9595,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:information-retrieval-metrics"
+      },
+      {
+        "id": "q14",
+        "query": "skip documents in BM25 top-k posting list traversal",
+        "ndcg@10": 0.9183,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:query-optimization-wand"
+      },
+      {
+        "id": "q15",
+        "query": "consistent hashing virtual nodes quorum replication",
+        "ndcg@10": 0.9942,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:consistent-hashing-ring"
+      },
+      {
+        "id": "q16",
+        "query": "zero shot retrieval using hypothetical generated passage",
+        "ndcg@10": 0.9615,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2212.10496"
+      },
+      {
+        "id": "q17",
+        "query": "multimodal image and text contrastive embedding search",
+        "ndcg@10": 0.9173,
+        "mrr@10": 1.0,
+        "recall@10": 0.5,
+        "top_hit": "arxiv:2103.00020"
+      },
+      {
+        "id": "q18",
+        "query": "reducing p99 tail latency in distributed search fan out",
+        "ndcg@10": 0.9173,
+        "mrr@10": 1.0,
+        "recall@10": 0.5,
+        "top_hit": "doc:tail-latency-dean-barroso"
+      },
+      {
+        "id": "q19",
+        "query": "late interaction token level neural passage search",
+        "ndcg@10": 0.9468,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "arxiv:2004.12832"
+      },
+      {
+        "id": "q20",
+        "query": "c++ cache locality SIMD inverted index performance",
+        "ndcg@10": 0.964,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:cpp-cache-locality"
+      }
+    ],
+    "Vector (HNSW ANN)": [
+      {
+        "id": "q01",
+        "query": "transformer self attention architecture without recurrence",
+        "ndcg@10": 0.9369,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:1706.03762"
+      },
+      {
+        "id": "q02",
+        "query": "reduce LLM hallucinations with external memory retrieval citations",
+        "ndcg@10": 0.9392,
+        "mrr@10": 1.0,
+        "recall@10": 0.8,
+        "top_hit": "arxiv:2005.11401"
+      },
+      {
+        "id": "q03",
+        "query": "approximate nearest neighbor graph vector search",
+        "ndcg@10": 0.9508,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:1603.09320"
+      },
+      {
+        "id": "q04",
+        "query": "combine lexical and dense ranking lists hybrid fusion",
+        "ndcg@10": 0.5629,
+        "mrr@10": 0.5,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2106.14807"
+      },
+      {
+        "id": "q05",
+        "query": "fine tune large language model on limited GPU memory",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2106.09685"
+      },
+      {
+        "id": "q06",
+        "query": "align chatbot with human preferences without reinforcement learning loop",
+        "ndcg@10": 0.6064,
+        "mrr@10": 0.5,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2306.05685"
+      },
+      {
+        "id": "q07",
+        "query": "memory efficient KV cache serving throughput",
+        "ndcg@10": 0.8997,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "arxiv:2309.06180"
+      },
+      {
+        "id": "q08",
+        "query": "exact phrase \"inverted index\" compression segments",
+        "ndcg@10": 0.0,
+        "mrr@10": 0.0,
+        "recall@10": 0.0,
+        "top_hit": "arxiv:2106.14807"
+      },
+      {
+        "id": "q09",
+        "query": "distributed consensus leader election replicated log",
+        "ndcg@10": 0.8979,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "doc:raft-consensus"
+      },
+      {
+        "id": "q10",
+        "query": "write ahead log compaction SSTable Bloom filter",
+        "ndcg@10": 0.9926,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:lsm-tree-rocksdb"
+      },
+      {
+        "id": "q11",
+        "query": "fast prefix autocomplete search as you type data structure",
+        "ndcg@10": 0.9558,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:trie-prefix-autocomplete"
+      },
+      {
+        "id": "q12",
+        "query": "spelling typo correction edit distance trigrams",
+        "ndcg@10": 0.9173,
+        "mrr@10": 1.0,
+        "recall@10": 0.5,
+        "top_hit": "doc:trigram-fuzzy-search"
+      },
+      {
+        "id": "q13",
+        "query": "evaluate search ranking quality NDCG MRR recall",
+        "ndcg@10": 0.9595,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:information-retrieval-metrics"
+      },
+      {
+        "id": "q14",
+        "query": "skip documents in BM25 top-k posting list traversal",
+        "ndcg@10": 0.9183,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:query-optimization-wand"
+      },
+      {
+        "id": "q15",
+        "query": "consistent hashing virtual nodes quorum replication",
+        "ndcg@10": 0.9942,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:consistent-hashing-ring"
+      },
+      {
+        "id": "q16",
+        "query": "zero shot retrieval using hypothetical generated passage",
+        "ndcg@10": 0.9615,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2212.10496"
+      },
+      {
+        "id": "q17",
+        "query": "multimodal image and text contrastive embedding search",
+        "ndcg@10": 0.9173,
+        "mrr@10": 1.0,
+        "recall@10": 0.5,
+        "top_hit": "arxiv:2103.00020"
+      },
+      {
+        "id": "q18",
+        "query": "reducing p99 tail latency in distributed search fan out",
+        "ndcg@10": 0.9173,
+        "mrr@10": 1.0,
+        "recall@10": 0.5,
+        "top_hit": "doc:tail-latency-dean-barroso"
+      },
+      {
+        "id": "q19",
+        "query": "late interaction token level neural passage search",
+        "ndcg@10": 0.9468,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "arxiv:2004.12832"
+      },
+      {
+        "id": "q20",
+        "query": "c++ cache locality SIMD inverted index performance",
+        "ndcg@10": 0.964,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:cpp-cache-locality"
+      }
+    ],
+    "Hybrid (BMW + Vector RRF)": [
+      {
+        "id": "q01",
+        "query": "transformer self attention architecture without recurrence",
+        "ndcg@10": 0.9538,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:1706.03762"
+      },
+      {
+        "id": "q02",
+        "query": "reduce LLM hallucinations with external memory retrieval citations",
+        "ndcg@10": 0.9735,
+        "mrr@10": 1.0,
+        "recall@10": 0.8,
+        "top_hit": "arxiv:2005.11401"
+      },
+      {
+        "id": "q03",
+        "query": "approximate nearest neighbor graph vector search",
+        "ndcg@10": 0.9926,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:1603.09320"
+      },
+      {
+        "id": "q04",
+        "query": "combine lexical and dense ranking lists hybrid fusion",
+        "ndcg@10": 0.6683,
+        "mrr@10": 0.5,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2106.14807"
+      },
+      {
+        "id": "q05",
+        "query": "fine tune large language model on limited GPU memory",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2106.09685"
+      },
+      {
+        "id": "q06",
+        "query": "align chatbot with human preferences without reinforcement learning loop",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2305.18290"
+      },
+      {
+        "id": "q07",
+        "query": "memory efficient KV cache serving throughput",
+        "ndcg@10": 0.9085,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "arxiv:2309.06180"
+      },
+      {
+        "id": "q08",
+        "query": "exact phrase \"inverted index\" compression segments",
+        "ndcg@10": 0.6576,
+        "mrr@10": 0.5,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2106.14807"
+      },
+      {
+        "id": "q09",
+        "query": "distributed consensus leader election replicated log",
+        "ndcg@10": 0.9019,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "doc:raft-consensus"
+      },
+      {
+        "id": "q10",
+        "query": "write ahead log compaction SSTable Bloom filter",
+        "ndcg@10": 0.9926,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:lsm-tree-rocksdb"
+      },
+      {
+        "id": "q11",
+        "query": "fast prefix autocomplete search as you type data structure",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:trie-prefix-autocomplete"
+      },
+      {
+        "id": "q12",
+        "query": "spelling typo correction edit distance trigrams",
+        "ndcg@10": 0.9173,
+        "mrr@10": 1.0,
+        "recall@10": 0.5,
+        "top_hit": "doc:trigram-fuzzy-search"
+      },
+      {
+        "id": "q13",
+        "query": "evaluate search ranking quality NDCG MRR recall",
+        "ndcg@10": 0.9595,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:information-retrieval-metrics"
+      },
+      {
+        "id": "q14",
+        "query": "skip documents in BM25 top-k posting list traversal",
+        "ndcg@10": 0.924,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:query-optimization-wand"
+      },
+      {
+        "id": "q15",
+        "query": "consistent hashing virtual nodes quorum replication",
+        "ndcg@10": 0.958,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "doc:dynamo-kv-store"
+      },
+      {
+        "id": "q16",
+        "query": "zero shot retrieval using hypothetical generated passage",
+        "ndcg@10": 0.9577,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2212.10496"
+      },
+      {
+        "id": "q17",
+        "query": "multimodal image and text contrastive embedding search",
+        "ndcg@10": 0.968,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2103.00020"
+      },
+      {
+        "id": "q18",
+        "query": "reducing p99 tail latency in distributed search fan out",
+        "ndcg@10": 0.968,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:tail-latency-dean-barroso"
+      },
+      {
+        "id": "q19",
+        "query": "late interaction token level neural passage search",
+        "ndcg@10": 0.9468,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "arxiv:2004.12832"
+      },
+      {
+        "id": "q20",
+        "query": "c++ cache locality SIMD inverted index performance",
+        "ndcg@10": 0.9738,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:cpp-cache-locality"
+      }
+    ],
+    "Adaptive Hybrid (Router + HNSW + BMW)": [
+      {
+        "id": "q01",
+        "query": "transformer self attention architecture without recurrence",
+        "ndcg@10": 0.9448,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:1706.03762"
+      },
+      {
+        "id": "q02",
+        "query": "reduce LLM hallucinations with external memory retrieval citations",
+        "ndcg@10": 0.9735,
+        "mrr@10": 1.0,
+        "recall@10": 0.8,
+        "top_hit": "arxiv:2005.11401"
+      },
+      {
+        "id": "q03",
+        "query": "approximate nearest neighbor graph vector search",
+        "ndcg@10": 0.9926,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:1603.09320"
+      },
+      {
+        "id": "q04",
+        "query": "combine lexical and dense ranking lists hybrid fusion",
+        "ndcg@10": 0.615,
+        "mrr@10": 0.5,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2106.14807"
+      },
+      {
+        "id": "q05",
+        "query": "fine tune large language model on limited GPU memory",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2106.09685"
+      },
+      {
+        "id": "q06",
+        "query": "align chatbot with human preferences without reinforcement learning loop",
+        "ndcg@10": 0.6064,
+        "mrr@10": 0.5,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2306.05685"
+      },
+      {
+        "id": "q07",
+        "query": "memory efficient KV cache serving throughput",
+        "ndcg@10": 0.9085,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "arxiv:2309.06180"
+      },
+      {
+        "id": "q08",
+        "query": "exact phrase \"inverted index\" compression segments",
+        "ndcg@10": 0.6576,
+        "mrr@10": 0.5,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2106.14807"
+      },
+      {
+        "id": "q09",
+        "query": "distributed consensus leader election replicated log",
+        "ndcg@10": 0.8997,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "doc:raft-consensus"
+      },
+      {
+        "id": "q10",
+        "query": "write ahead log compaction SSTable Bloom filter",
+        "ndcg@10": 0.988,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:lsm-tree-rocksdb"
+      },
+      {
+        "id": "q11",
+        "query": "fast prefix autocomplete search as you type data structure",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:trie-prefix-autocomplete"
+      },
+      {
+        "id": "q12",
+        "query": "spelling typo correction edit distance trigrams",
+        "ndcg@10": 0.9173,
+        "mrr@10": 1.0,
+        "recall@10": 0.5,
+        "top_hit": "doc:trigram-fuzzy-search"
+      },
+      {
+        "id": "q13",
+        "query": "evaluate search ranking quality NDCG MRR recall",
+        "ndcg@10": 0.9595,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:information-retrieval-metrics"
+      },
+      {
+        "id": "q14",
+        "query": "skip documents in BM25 top-k posting list traversal",
+        "ndcg@10": 0.924,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:query-optimization-wand"
+      },
+      {
+        "id": "q15",
+        "query": "consistent hashing virtual nodes quorum replication",
+        "ndcg@10": 0.958,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "doc:consistent-hashing-ring"
+      },
+      {
+        "id": "q16",
+        "query": "zero shot retrieval using hypothetical generated passage",
+        "ndcg@10": 0.9577,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2212.10496"
+      },
+      {
+        "id": "q17",
+        "query": "multimodal image and text contrastive embedding search",
+        "ndcg@10": 0.9552,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2103.00020"
+      },
+      {
+        "id": "q18",
+        "query": "reducing p99 tail latency in distributed search fan out",
+        "ndcg@10": 0.964,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:tail-latency-dean-barroso"
+      },
+      {
+        "id": "q19",
+        "query": "late interaction token level neural passage search",
+        "ndcg@10": 0.9468,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "arxiv:2004.12832"
+      },
+      {
+        "id": "q20",
+        "query": "c++ cache locality SIMD inverted index performance",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:cpp-cache-locality"
+      }
+    ],
+    "Adaptive Hybrid + MMR": [
+      {
+        "id": "q01",
+        "query": "transformer self attention architecture without recurrence",
+        "ndcg@10": 0.9448,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:1706.03762"
+      },
+      {
+        "id": "q02",
+        "query": "reduce LLM hallucinations with external memory retrieval citations",
+        "ndcg@10": 0.9735,
+        "mrr@10": 1.0,
+        "recall@10": 0.8,
+        "top_hit": "arxiv:2005.11401"
+      },
+      {
+        "id": "q03",
+        "query": "approximate nearest neighbor graph vector search",
+        "ndcg@10": 0.9926,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:1603.09320"
+      },
+      {
+        "id": "q04",
+        "query": "combine lexical and dense ranking lists hybrid fusion",
+        "ndcg@10": 0.6707,
+        "mrr@10": 0.5,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2106.14807"
+      },
+      {
+        "id": "q05",
+        "query": "fine tune large language model on limited GPU memory",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2106.09685"
+      },
+      {
+        "id": "q06",
+        "query": "align chatbot with human preferences without reinforcement learning loop",
+        "ndcg@10": 0.6653,
+        "mrr@10": 0.5,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2306.05685"
+      },
+      {
+        "id": "q07",
+        "query": "memory efficient KV cache serving throughput",
+        "ndcg@10": 0.9085,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "arxiv:2309.06180"
+      },
+      {
+        "id": "q08",
+        "query": "exact phrase \"inverted index\" compression segments",
+        "ndcg@10": 0.6576,
+        "mrr@10": 0.5,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2106.14807"
+      },
+      {
+        "id": "q09",
+        "query": "distributed consensus leader election replicated log",
+        "ndcg@10": 0.8997,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "doc:raft-consensus"
+      },
+      {
+        "id": "q10",
+        "query": "write ahead log compaction SSTable Bloom filter",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:lsm-tree-rocksdb"
+      },
+      {
+        "id": "q11",
+        "query": "fast prefix autocomplete search as you type data structure",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:trie-prefix-autocomplete"
+      },
+      {
+        "id": "q12",
+        "query": "spelling typo correction edit distance trigrams",
+        "ndcg@10": 0.9173,
+        "mrr@10": 1.0,
+        "recall@10": 0.5,
+        "top_hit": "doc:trigram-fuzzy-search"
+      },
+      {
+        "id": "q13",
+        "query": "evaluate search ranking quality NDCG MRR recall",
+        "ndcg@10": 0.9595,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:information-retrieval-metrics"
+      },
+      {
+        "id": "q14",
+        "query": "skip documents in BM25 top-k posting list traversal",
+        "ndcg@10": 0.924,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:query-optimization-wand"
+      },
+      {
+        "id": "q15",
+        "query": "consistent hashing virtual nodes quorum replication",
+        "ndcg@10": 0.958,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "doc:consistent-hashing-ring"
+      },
+      {
+        "id": "q16",
+        "query": "zero shot retrieval using hypothetical generated passage",
+        "ndcg@10": 0.9577,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2212.10496"
+      },
+      {
+        "id": "q17",
+        "query": "multimodal image and text contrastive embedding search",
+        "ndcg@10": 0.9568,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2103.00020"
+      },
+      {
+        "id": "q18",
+        "query": "reducing p99 tail latency in distributed search fan out",
+        "ndcg@10": 0.964,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:tail-latency-dean-barroso"
+      },
+      {
+        "id": "q19",
+        "query": "late interaction token level neural passage search",
+        "ndcg@10": 0.9468,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "arxiv:2004.12832"
+      },
+      {
+        "id": "q20",
+        "query": "c++ cache locality SIMD inverted index performance",
+        "ndcg@10": 0.9828,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:cpp-cache-locality"
+      }
+    ],
+    "Hybrid + Cross-Encoder Rerank (top 25)": [
+      {
+        "id": "q01",
+        "query": "transformer self attention architecture without recurrence",
+        "ndcg@10": 0.8574,
+        "mrr@10": 1.0,
+        "recall@10": 0.75,
+        "top_hit": "arxiv:1706.03762"
+      },
+      {
+        "id": "q02",
+        "query": "reduce LLM hallucinations with external memory retrieval citations",
+        "ndcg@10": 0.6652,
+        "mrr@10": 1.0,
+        "recall@10": 0.6,
+        "top_hit": "arxiv:2005.11401"
+      },
+      {
+        "id": "q03",
+        "query": "approximate nearest neighbor graph vector search",
+        "ndcg@10": 0.9404,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:1603.09320"
+      },
+      {
+        "id": "q04",
+        "query": "combine lexical and dense ranking lists hybrid fusion",
+        "ndcg@10": 0.9409,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:reciprocal-rank-fusion"
+      },
+      {
+        "id": "q05",
+        "query": "fine tune large language model on limited GPU memory",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2106.09685"
+      },
+      {
+        "id": "q06",
+        "query": "align chatbot with human preferences without reinforcement learning loop",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2305.18290"
+      },
+      {
+        "id": "q07",
+        "query": "memory efficient KV cache serving throughput",
+        "ndcg@10": 0.9224,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "arxiv:2309.06180"
+      },
+      {
+        "id": "q08",
+        "query": "exact phrase \"inverted index\" compression segments",
+        "ndcg@10": 0.9577,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:lucene-segments-inverted-index"
+      },
+      {
+        "id": "q09",
+        "query": "distributed consensus leader election replicated log",
+        "ndcg@10": 0.9224,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "doc:raft-consensus"
+      },
+      {
+        "id": "q10",
+        "query": "write ahead log compaction SSTable Bloom filter",
+        "ndcg@10": 0.988,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:lsm-tree-rocksdb"
+      },
+      {
+        "id": "q11",
+        "query": "fast prefix autocomplete search as you type data structure",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:trie-prefix-autocomplete"
+      },
+      {
+        "id": "q12",
+        "query": "spelling typo correction edit distance trigrams",
+        "ndcg@10": 0.968,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:trigram-fuzzy-search"
+      },
+      {
+        "id": "q13",
+        "query": "evaluate search ranking quality NDCG MRR recall",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:information-retrieval-metrics"
+      },
+      {
+        "id": "q14",
+        "query": "skip documents in BM25 top-k posting list traversal",
+        "ndcg@10": 0.9461,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:query-optimization-wand"
+      },
+      {
+        "id": "q15",
+        "query": "consistent hashing virtual nodes quorum replication",
+        "ndcg@10": 0.9845,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:consistent-hashing-ring"
+      },
+      {
+        "id": "q16",
+        "query": "zero shot retrieval using hypothetical generated passage",
+        "ndcg@10": 0.9224,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "arxiv:2212.10496"
+      },
+      {
+        "id": "q17",
+        "query": "multimodal image and text contrastive embedding search",
+        "ndcg@10": 0.964,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "arxiv:2103.00020"
+      },
+      {
+        "id": "q18",
+        "query": "reducing p99 tail latency in distributed search fan out",
+        "ndcg@10": 1.0,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:tail-latency-dean-barroso"
+      },
+      {
+        "id": "q19",
+        "query": "late interaction token level neural passage search",
+        "ndcg@10": 0.9049,
+        "mrr@10": 1.0,
+        "recall@10": 0.6667,
+        "top_hit": "arxiv:2004.12832"
+      },
+      {
+        "id": "q20",
+        "query": "c++ cache locality SIMD inverted index performance",
+        "ndcg@10": 0.9568,
+        "mrr@10": 1.0,
+        "recall@10": 1.0,
+        "top_hit": "doc:cpp-cache-locality"
+      }
+    ]
+  }
+}

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strata Search — Hybrid BM25F + Semantic Search Engine</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="brandHome" title="Back to search">
+      <div class="logo-mark">S</div>
+      <div>
+        <div class="brand-name">Strata Search</div>
+        <div class="brand-sub">BM25F · Block-Max WAND · HNSW · SQ8 · RRF · WAL · Built from scratch</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="search">Search</button>
+      <button class="tab-btn" data-tab="benchmarks">Benchmarks &amp; Index</button>
+    </nav>
+
+    <div class="top-actions">
+      <button class="btn-ghost" id="openAddModal">+ Index Doc</button>
+      <a class="btn-ghost" href="/docs" target="_blank" rel="noopener">API Docs ↗</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SEARCH TAB -->
+    <section id="tab-search" class="tab-panel active">
+      <div class="search-hero" id="searchHero">
+        <div class="search-box-wrap">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="queryInput"
+              type="text"
+              placeholder='Search papers &amp; docs… try "inverted index", title:transformer, or HNSW'
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button id="clearBtn" class="clear-btn hidden" title="Clear">×</button>
+            <button id="searchBtn" class="btn-primary">Search</button>
+          </div>
+          <ul id="suggestDropdown" class="suggest-dropdown hidden"></ul>
+        </div>
+
+        <div class="controls-row">
+          <div class="mode-pills" role="group" aria-label="Retrieval mode">
+            <button class="mode-pill active" data-mode="adaptive" title="Query-intent router dynamically tunes BM25F vs Vector weights">Adaptive</button>
+            <button class="mode-pill" data-mode="hybrid">Hybrid (RRF)</button>
+            <button class="mode-pill" data-mode="bm25">BM25F</button>
+            <button class="mode-pill" data-mode="vector">Vector</button>
+          </div>
+
+          <select id="annSelect" class="toggle-chip" title="Select vector search algorithm">
+            <option value="hnsw" selected>ANN: HNSW</option>
+            <option value="ivf">ANN: IVF</option>
+            <option value="exact">Vector: Exact</option>
+          </select>
+
+          <select id="quantSelect" class="toggle-chip" title="Vector precision (FP32 vs INT8 SQ8 scalar quantization)">
+            <option value="fp32" selected>Vec: FP32</option>
+            <option value="sq8">Vec: SQ8 (INT8)</option>
+          </select>
+
+          <label class="toggle-chip" title="Block-Max WAND dynamic pruning over binary VByte postings">
+            <input type="checkbox" id="wandToggle" checked />
+            <span>BMW</span>
+          </label>
+
+          <label class="toggle-chip" title="Maximal Marginal Relevance diversity reranking">
+            <input type="checkbox" id="mmrToggle" />
+            <span>MMR</span>
+          </label>
+
+          <label class="toggle-chip" title="Pseudo-Relevance Feedback (RM3-style) query expansion">
+            <input type="checkbox" id="expandToggle" />
+            <span>PRF Expand</span>
+          </label>
+
+          <div class="quick-queries">
+            <span class="muted">Try:</span>
+            <button class="sample-chip" data-q="how to reduce LLM hallucinations with retrieval citations">semantic RAG</button>
+            <button class="sample-chip" data-q='"inverted index" compression'>exact phrase</button>
+            <button class="sample-chip" data-q="trnasformer atention">typo tolerance</button>
+            <button class="sample-chip" data-q="c++ cache locality SIMD">c++ tokens</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="didYouMeanBanner" class="banner hidden"></div>
+
+      <div class="results-layout" id="resultsLayout">
+        <aside class="sidebar" id="facetSidebar">
+          <div class="sidebar-header">
+            <span>Filters</span>
+            <button class="link-btn hidden" id="resetFiltersBtn">Reset</button>
+          </div>
+
+          <div class="facet-group">
+            <h4>Source</h4>
+            <div id="facetSources" class="facet-list"></div>
+          </div>
+
+          <div class="facet-group">
+            <h4>Category</h4>
+            <div id="facetCategories" class="facet-list"></div>
+          </div>
+
+          <div class="facet-group">
+            <h4>Query Syntax</h4>
+            <div class="syntax-help">
+              <div><code>"exact phrase"</code> positional match</div>
+              <div><code>title:attention</code> field filter</div>
+              <div><code>cat:cs.IR</code> category filter</div>
+              <div><code>year:2024</code> year filter</div>
+              <div><code>-survey</code> exclude term</div>
+            </div>
+          </div>
+        </aside>
+
+        <section class="results-main">
+          <div class="meta-bar hidden" id="metaBar">
+            <div id="resultSummary"></div>
+            <div class="latency-pill" id="latencyPill"></div>
+          </div>
+
+          <div id="latencyBreakdown" class="latency-detail hidden"></div>
+
+          <div id="answerCard" class="answer-card hidden"></div>
+
+          <div id="resultsList" class="results-list">
+            <div class="empty-state">
+              <div class="empty-title">Search across CS papers &amp; systems documentation</div>
+              <p>
+                Powered by a custom positional inverted index, <strong>BM25F</strong>,
+                dense semantic vectors, <strong>IVF ANN</strong>, <strong>Reciprocal Rank Fusion</strong>,
+                a prefix trie, and trigram spellchecking.
+              </p>
+            </div>
+          </div>
+
+          <div id="pagination" class="pagination hidden"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- BENCHMARKS TAB -->
+    <section id="tab-benchmarks" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Index Telemetry &amp; Retrieval Benchmarks</h2>
+          <p class="muted">Live operational stats and measured offline ablation metrics (NDCG@10, MRR@10, Recall@10, latency).</p>
+        </div>
+        <div class="panel-actions">
+          <button class="btn-ghost" id="refreshStatsBtn">Refresh Stats</button>
+          <button class="btn-ghost" id="checkpointBtn">Checkpoint WAL</button>
+          <button class="btn-primary" id="compactBtn">Compact Segments</button>
+        </div>
+      </div>
+
+      <div id="statsGrid" class="stats-grid"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Ablation Study — Lexical vs Vector vs IVF vs Hybrid (RRF)</h3>
+          <span id="evalMeta" class="muted"></span>
+        </div>
+        <div id="evalChart" class="eval-chart"></div>
+        <div class="table-wrap">
+          <table id="evalTable">
+            <thead>
+              <tr>
+                <th>Strategy</th>
+                <th>NDCG@10</th>
+                <th>MRR@10</th>
+                <th>Recall@10</th>
+                <th>P@5</th>
+                <th>p50 (ms)</th>
+                <th>p95 (ms)</th>
+                <th>p99 (ms)</th>
+                <th>QPS</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ADD DOCUMENT MODAL -->
+  <div id="addModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="addModalTitle">Index New Document (Incremental)</h3>
+        <button class="clear-btn" id="closeAddModal">×</button>
+      </div>
+      <form id="addDocForm">
+        <label>Document ID
+          <input type="text" name="doc_id" required placeholder="custom:my-note-01" />
+        </label>
+        <label>Title
+          <input type="text" name="title" required placeholder="e.g. Zero-Copy Networking with io_uring" />
+        </label>
+        <label>Abstract / Content
+          <textarea name="body" rows="4" required placeholder="Describe the paper or technical doc…"></textarea>
+        </label>
+        <div class="form-row">
+          <label>Category
+            <input type="text" name="category" value="cs.IR" placeholder="cs.IR" />
+          </label>
+          <label>Year
+            <input type="number" name="year" value="2026" min="1950" max="2100" />
+          </label>
+        </div>
+        <label>Tags (comma-separated)
+          <input type="text" name="tags" placeholder="systems, linux, io_uring" />
+        </label>
+        <label>URL (optional)
+          <input type="url" name="url" placeholder="https://..." />
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn-ghost" id="cancelAddModal">Cancel</button>
+          <button type="submit" class="btn-primary">Add to Live Index</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DOCUMENT DETAIL / SIMILAR DRAWER -->
+  <div id="detailDrawer" class="drawer hidden" role="dialog" aria-modal="true">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="modal-header">
+        <h3 id="drawerTitle">Document</h3>
+        <button class="clear-btn" id="closeDrawer">×</button>
+      </div>
+      <div id="drawerBody" class="drawer-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
