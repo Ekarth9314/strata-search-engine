@@ -544,3 +544,25 @@ def test_real_words_are_not_auto_corrected(engine: SearchEngine):
     assert engine.fuzzy.correct_query("atention transformrs", strict=True) is not None
     resp = engine.search("recipe for chocolate cake", mode="bm25", use_cache=False)
     assert resp.corrected_query is None
+
+
+def test_write_endpoints_respect_read_only_and_admin_token(engine: SearchEngine, monkeypatch):
+    from fastapi.testclient import TestClient
+
+    import api.main as api_main
+
+    api_main.set_engine(engine)
+    client = TestClient(api_main.app)
+    doc = {"doc_id": "ro-1", "title": "Read only test", "body": "Body text for the read only test."}
+
+    monkeypatch.setenv("STRATA_READ_ONLY", "1")
+    monkeypatch.delenv("STRATA_ADMIN_TOKEN", raising=False)
+    assert client.post("/api/docs", json=doc).status_code == 403
+    assert client.delete("/api/docs/d1").status_code == 403
+    assert client.get("/api/health").json()["read_only"] is True
+    assert client.get("/api/search", params={"q": "attention"}).status_code == 200
+
+    monkeypatch.setenv("STRATA_ADMIN_TOKEN", "s3cret")
+    assert client.post("/api/docs", json=doc).status_code == 401
+    assert client.post("/api/docs", json=doc, headers={"X-Admin-Token": "wrong"}).status_code == 401
+    assert client.post("/api/docs", json=doc, headers={"X-Admin-Token": "s3cret"}).status_code == 200

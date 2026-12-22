@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hmac
 import json
 import os
 from contextlib import asynccontextmanager
@@ -9,7 +10,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 import uvicorn
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -37,6 +38,31 @@ SEED_PATH = DATA_DIR / "seed_papers.jsonl"
 EVAL_REPORT_PATH = ROOT / "eval" / "latest_report.json"
 
 _engine: Optional[SearchEngine] = None
+
+
+def _admin_token() -> str:
+    return os.getenv("STRATA_ADMIN_TOKEN", "")
+
+
+def is_read_only() -> bool:
+    """Public deployments set STRATA_READ_ONLY=1 so visitors cannot change the index."""
+    return os.getenv("STRATA_READ_ONLY", "0") == "1" and not _admin_token()
+
+
+def require_write_access(x_admin_token: Optional[str] = Header(default=None)) -> None:
+    """Guard for endpoints that change the index.
+
+    - ``STRATA_ADMIN_TOKEN`` set: the request must send it in ``X-Admin-Token``.
+    - ``STRATA_READ_ONLY=1`` (and no token): all writes are refused.
+    - Neither set (local development): writes are allowed.
+    """
+    token = _admin_token()
+    if token:
+        if not x_admin_token or not hmac.compare_digest(x_admin_token, token):
+            raise HTTPException(status_code=401, detail="Admin token required")
+        return
+    if is_read_only():
+        raise HTTPException(status_code=403, detail="This demo is read-only")
 
 
 def get_engine() -> SearchEngine:
@@ -105,6 +131,7 @@ def health() -> Dict[str, object]:
         "service": "strata-search",
         "active_docs": eng.index.active_doc_count,
         "vector_backend": eng.vector_index.backend_name,
+        "read_only": is_read_only() or bool(_admin_token()),
     }
 
 
@@ -171,7 +198,7 @@ def get_doc(doc_id: str, similar_k: int = Query(5, ge=0, le=15)) -> DocDetailRes
     return DocDetailResponse(document=doc, similar=similar)
 
 
-@app.post("/api/docs")
+@app.post("/api/docs", dependencies=[Depends(require_write_access)])
 def add_doc(payload: UpsertDocRequest) -> Dict[str, object]:
     eng = get_engine()
     doc = Document(**payload.model_dump())
@@ -184,7 +211,7 @@ def add_doc(payload: UpsertDocRequest) -> Dict[str, object]:
     }
 
 
-@app.delete("/api/docs/{doc_id:path}")
+@app.delete("/api/docs/{doc_id:path}", dependencies=[Depends(require_write_access)])
 def delete_doc(doc_id: str) -> Dict[str, object]:
     eng = get_engine()
     ok = eng.delete_document(doc_id)
@@ -198,7 +225,7 @@ def delete_doc(doc_id: str) -> Dict[str, object]:
     }
 
 
-@app.post("/api/index/compact")
+@app.post("/api/index/compact", dependencies=[Depends(require_write_access)])
 def compact_index() -> Dict[str, object]:
     eng = get_engine()
     reclaimed = eng.compact()
@@ -209,7 +236,7 @@ def compact_index() -> Dict[str, object]:
     }
 
 
-@app.post("/api/index/checkpoint")
+@app.post("/api/index/checkpoint", dependencies=[Depends(require_write_access)])
 def checkpoint_index() -> Dict[str, object]:
     eng = get_engine()
     disk_bytes = eng.save(INDEX_DIR)

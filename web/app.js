@@ -693,5 +693,9 @@
   });
 
   // Boot
+  fetch("/api/health")
+    .then((r) => r.json())
+    .then((h) => document.body.classList.toggle("read-only", Boolean(h.read_only)))
+    .catch(() => {});
   loadInitialFacets();
 })();

@@ -681,3 +681,11 @@ tr.highlight-row td { background: rgba(108, 140, 255, 0.08); font-weight: 600; }
   .quick-queries { margin-left: 0; }
   .bar-row { grid-template-columns: 140px 1fr 56px; }
 }
+
+/* Public read-only demo: hide controls that change the index */
+body.read-only #openAddModal,
+body.read-only #compactBtn,
+body.read-only #checkpointBtn,
+body.read-only .delete-doc {
+  display: none;
+}
